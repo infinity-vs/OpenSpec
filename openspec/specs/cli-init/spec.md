@@ -228,6 +228,15 @@ The command SHALL support non-interactive operation through command-line options
 - **AND** preserve any existing content outside the managed markers while replacing the stub text inside them
 - **AND** create the stub regardless of which native AI tools are selected
 
+### Requirement: Slash Command Configuration for Perplexity
+The init command SHALL generate slash command files for Perplexity.
+
+#### Scenario: Generating slash commands for Perplexity
+- **WHEN** the user selects Perplexity during initialization
+- **THEN** create `.perplexity/commands/openspec-proposal.md`, `.perplexity/commands/openspec-apply.md`, and `.perplexity/commands/openspec-archive.md`
+- **AND** populate each file from shared templates so command text matches other tools
+- **AND** each template includes instructions for the relevant OpenSpec workflow stage
+
 ## Why
 
 Manual creation of OpenSpec structure is error-prone and creates adoption friction. A standardized init command ensures:
